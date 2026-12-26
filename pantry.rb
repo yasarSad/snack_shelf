@@ -1,7 +1,20 @@
-def low_stock?(quantity, par_level)
-    quantity < par_level
-end
 
-puts low_stock?(2,10)
-puts low_stock?(15,10)
-puts low_stock?(10,10)
+
+
+class Item
+    attr_reader :name, :quantity, :par_level
+    def initialize(name, quantity, par_level)
+        @name = name
+        @quantity = quantity
+        @par_level = par_level
+    
+    end
+
+    def low_stock?
+    @quantity < @par_level
+    end
+
+chips = Item.new("Chips", 2, 10)
+puts chips.low_stock?
+raise "Name is wrong!" unless chips.name == "Chips"
+end
