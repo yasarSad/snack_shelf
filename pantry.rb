@@ -10,7 +10,7 @@ class Item
     
     end
 
-    def low_stock?
+    def lowstock?
     @quantity < @par_level
     end
 
