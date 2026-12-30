@@ -48,3 +48,7 @@ group :development, :test do
   # Omakase Ruby styling [https://github.com/rails/rubocop-rails-omakase/]
   gem "rubocop-rails-omakase", require: false
 end
+
+gem "rspec-rails", "~> 8.1", groups: [:development, :test]
+
+gem "simplecov", "~> 1.4", group: :test, require: false
