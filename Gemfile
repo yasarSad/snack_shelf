@@ -50,3 +50,5 @@ group :development, :test do
 end
 
 gem "rspec-rails", "~> 8.1", groups: [:development, :test]
+
+gem "simplecov", "~> 1.4", group: :test, require: false

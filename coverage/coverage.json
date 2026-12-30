@@ -1,0 +1,252 @@
+{
+  "$schema": "https://raw.githubusercontent.com/simplecov-ruby/simplecov/main/schemas/coverage-v1.4.schema.json",
+  "meta": {
+    "schema_version": "1.4",
+    "simplecov_version": "1.4.0",
+    "command_name": "RSpec",
+    "command_names": [
+      "RSpec"
+    ],
+    "project_name": "Snack shelf",
+    "timestamp": "2026-12-30T15:00:12.294-06:00",
+    "root": "/home/yasar/snack_shelf",
+    "commit": "f6d4064e62af378dd17a64c7661f114b8f5039c7",
+    "primary_coverage": "line",
+    "line_coverage": true,
+    "branch_coverage": false,
+    "method_coverage": false
+  },
+  "total": {
+    "lines": {
+      "covered": 17,
+      "missed": 4,
+      "omitted": 22,
+      "total": 21,
+      "percent": 80.95238095238095,
+      "strength": 1.0476190476190477
+    }
+  },
+  "coverage": {
+    "app/controllers/application_controller.rb": {
+      "source": [
+        "class ApplicationController < ActionController::API",
+        "end"
+      ],
+      "lines": [
+        1,
+        null
+      ],
+      "lines_covered_percent": 100.0,
+      "covered_lines": 1,
+      "missed_lines": 0,
+      "omitted_lines": 1,
+      "total_lines": 1
+    },
+    "app/controllers/items_controller.rb": {
+      "source": [
+        "",
+        "",
+        "",
+        "class ItemsController < ApplicationController",
+        "    def index",
+        "        render json: Item.all",
+        "    end",
+        "end"
+      ],
+      "lines": [
+        null,
+        null,
+        null,
+        1,
+        1,
+        1,
+        null,
+        null
+      ],
+      "lines_covered_percent": 100.0,
+      "covered_lines": 3,
+      "missed_lines": 0,
+      "omitted_lines": 5,
+      "total_lines": 3
+    },
+    "app/jobs/application_job.rb": {
+      "source": [
+        "class ApplicationJob < ActiveJob::Base",
+        "  # Automatically retry jobs that encountered a deadlock",
+        "  # retry_on ActiveRecord::Deadlocked",
+        "",
+        "  # Most jobs are safe to ignore if the underlying records are no longer available",
+        "  # discard_on ActiveJob::DeserializationError",
+        "end"
+      ],
+      "lines": [
+        0,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "lines_covered_percent": 0.0,
+      "covered_lines": 0,
+      "missed_lines": 1,
+      "omitted_lines": 6,
+      "total_lines": 1
+    },
+    "app/mailers/application_mailer.rb": {
+      "source": [
+        "class ApplicationMailer < ActionMailer::Base",
+        "  default from: \"from@example.com\"",
+        "  layout \"mailer\"",
+        "end"
+      ],
+      "lines": [
+        0,
+        0,
+        0,
+        null
+      ],
+      "lines_covered_percent": 0.0,
+      "covered_lines": 0,
+      "missed_lines": 3,
+      "omitted_lines": 1,
+      "total_lines": 3
+    },
+    "app/models/application_record.rb": {
+      "source": [
+        "class ApplicationRecord < ActiveRecord::Base",
+        "  primary_abstract_class",
+        "end"
+      ],
+      "lines": [
+        1,
+        1,
+        null
+      ],
+      "lines_covered_percent": 100.0,
+      "covered_lines": 2,
+      "missed_lines": 0,
+      "omitted_lines": 1,
+      "total_lines": 2
+    },
+    "app/models/item.rb": {
+      "source": [
+        "class Item < ApplicationRecord",
+        "    has_many :stock_changes",
+        "    validates :quantity, numericality: {greater_than_or_equal_to: 0}",
+        "    def low_stock? ",
+        "        quantity < par_level",
+        "    end",
+        "",
+        "    def change_stock!(amount, reason)",
+        "        transaction do",
+        "            stock_changes.create!(amount: amount, reason: reason)",
+        "            update!(quantity: quantity + amount)",
+        "        end",
+        "    end",
+        "end",
+        "",
+        ""
+      ],
+      "lines": [
+        1,
+        1,
+        1,
+        1,
+        3,
+        null,
+        null,
+        1,
+        2,
+        2,
+        2,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "lines_covered_percent": 100.0,
+      "covered_lines": 9,
+      "missed_lines": 0,
+      "omitted_lines": 7,
+      "total_lines": 9
+    },
+    "app/models/stock_change.rb": {
+      "source": [
+        "class StockChange < ApplicationRecord",
+        "  belongs_to :item",
+        "end"
+      ],
+      "lines": [
+        1,
+        1,
+        null
+      ],
+      "lines_covered_percent": 100.0,
+      "covered_lines": 2,
+      "missed_lines": 0,
+      "omitted_lines": 1,
+      "total_lines": 2
+    }
+  },
+  "groups": {
+    "Controllers": {
+      "lines": {
+        "covered": 4,
+        "missed": 0,
+        "omitted": 6,
+        "total": 4,
+        "percent": 100.0,
+        "strength": 1.0
+      },
+      "files": [
+        "app/controllers/application_controller.rb",
+        "app/controllers/items_controller.rb"
+      ]
+    },
+    "Jobs": {
+      "lines": {
+        "covered": 0,
+        "missed": 1,
+        "omitted": 6,
+        "total": 1,
+        "percent": 0.0,
+        "strength": 0.0
+      },
+      "files": [
+        "app/jobs/application_job.rb"
+      ]
+    },
+    "Mailers": {
+      "lines": {
+        "covered": 0,
+        "missed": 3,
+        "omitted": 1,
+        "total": 3,
+        "percent": 0.0,
+        "strength": 0.0
+      },
+      "files": [
+        "app/mailers/application_mailer.rb"
+      ]
+    },
+    "Models": {
+      "lines": {
+        "covered": 13,
+        "missed": 0,
+        "omitted": 9,
+        "total": 13,
+        "percent": 100.0,
+        "strength": 1.3846153846153846
+      },
+      "files": [
+        "app/models/application_record.rb",
+        "app/models/item.rb",
+        "app/models/stock_change.rb"
+      ]
+    }
+  },
+  "errors": {}
+}
