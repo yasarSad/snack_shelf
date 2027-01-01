@@ -8,9 +8,9 @@
       "RSpec"
     ],
     "project_name": "Snack shelf",
-    "timestamp": "2026-12-30T15:00:12.294-06:00",
+    "timestamp": "2026-12-31T18:43:20.785-06:00",
     "root": "/home/yasar/snack_shelf",
-    "commit": "f6d4064e62af378dd17a64c7661f114b8f5039c7",
+    "commit": "6009d0ab2f1ff08dc1971cf07a7586eb6caec29f",
     "primary_coverage": "line",
     "line_coverage": true,
     "branch_coverage": false,
@@ -23,7 +23,7 @@
       "omitted": 22,
       "total": 21,
       "percent": 80.95238095238095,
-      "strength": 1.0476190476190477
+      "strength": 1.0952380952380953
     }
   },
   "coverage": {
@@ -49,7 +49,7 @@
         "",
         "class ItemsController < ApplicationController",
         "    def index",
-        "        render json: Item.all",
+        "        render json: Item.all, methods: :low_stock?",
         "    end",
         "end"
       ],
@@ -154,7 +154,7 @@
         1,
         1,
         1,
-        3,
+        4,
         null,
         null,
         1,
@@ -239,7 +239,7 @@
         "omitted": 9,
         "total": 13,
         "percent": 100.0,
-        "strength": 1.3846153846153846
+        "strength": 1.4615384615384615
       },
       "files": [
         "app/models/application_record.rb",
@@ -248,5 +248,97 @@
       ]
     }
   },
-  "errors": {}
+  "errors": {},
+  "history": [
+    {
+      "created_at": "2026-12-30T21:00:12Z",
+      "branch": "add-rspec",
+      "commit": "f6d4064e62af378dd17a64c7661f114b8f5039c7",
+      "totals": {
+        "line": 80.95
+      },
+      "groups": {
+        "Controllers": {
+          "line": 100.0
+        },
+        "Jobs": {
+          "line": 0.0
+        },
+        "Mailers": {
+          "line": 0.0
+        },
+        "Models": {
+          "line": 100.0
+        }
+      },
+      "files": {
+        "app/controllers/application_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/items_controller.rb": {
+          "line": 100.0
+        },
+        "app/jobs/application_job.rb": {
+          "line": 0.0
+        },
+        "app/mailers/application_mailer.rb": {
+          "line": 0.0
+        },
+        "app/models/application_record.rb": {
+          "line": 100.0
+        },
+        "app/models/item.rb": {
+          "line": 100.0
+        },
+        "app/models/stock_change.rb": {
+          "line": 100.0
+        }
+      }
+    },
+    {
+      "created_at": "2027-01-01T00:43:20Z",
+      "branch": "add-vue-page",
+      "commit": "6009d0ab2f1ff08dc1971cf07a7586eb6caec29f",
+      "totals": {
+        "line": 80.95
+      },
+      "groups": {
+        "Controllers": {
+          "line": 100.0
+        },
+        "Jobs": {
+          "line": 0.0
+        },
+        "Mailers": {
+          "line": 0.0
+        },
+        "Models": {
+          "line": 100.0
+        }
+      },
+      "files": {
+        "app/controllers/application_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/items_controller.rb": {
+          "line": 100.0
+        },
+        "app/jobs/application_job.rb": {
+          "line": 0.0
+        },
+        "app/mailers/application_mailer.rb": {
+          "line": 0.0
+        },
+        "app/models/application_record.rb": {
+          "line": 100.0
+        },
+        "app/models/item.rb": {
+          "line": 100.0
+        },
+        "app/models/stock_change.rb": {
+          "line": 100.0
+        }
+      }
+    }
+  ]
 }
