@@ -1,24 +1,39 @@
-# README
+# Snack Shelf
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+Tracks office snacks and flags what needs restocking.
 
-Things you may want to cover:
+**Live:** https://snack-shelf-phi.vercel.app (the first visit can take a minute)
 
-* Ruby version
+I built this to learn Ruby on Rails and Vue, coming from Python and React.
 
-* System dependencies
+## What it does
+- Flags a snack when it drops below its minimum
+- Saves every restock or use as history, in one transaction with the quantity
+- Refuses any change that would take stock below zero
 
-* Configuration
+## Stack
+Rails API, PostgreSQL, Vue, RSpec, SimpleCov, GitHub Actions, Render, Vercel
 
-* Database creation
+## Run it
+```bash
+bundle install
+bin/rails db:prepare db:seed
+bin/rails server
+```
 
-* Database initialization
+In a second terminal:
 
-* How to run the test suite
+```bash
+cd frontend
+npm install
+npm run dev
+```
 
-* Services (job queues, cache servers, search engines, etc.)
+## Tests
+```bash
+bundle exec rspec
+```
 
-* Deployment instructions
-
-* ...
+## Next
+- Restock button on the page
+- Login
