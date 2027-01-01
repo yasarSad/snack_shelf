@@ -84,4 +84,7 @@ Rails.application.configure do
   #
   # Skip DNS rebinding protection for the default health check endpoint.
   # config.host_authorization = { exclude: ->(request) { request.path == "/up" } }
+    # Vercel and Render describe the visitor's IP differently, which trips this check.
+  # Safe to turn off here: the app never uses IP addresses to decide anything.
+  config.action_dispatch.ip_spoofing_check = false
 end
