@@ -46,6 +46,51 @@
             "line": 100.0
           }
         }
+      },
+      {
+        "created_at": "2027-01-01T00:43:20Z",
+        "branch": "add-vue-page",
+        "commit": "6009d0ab2f1ff08dc1971cf07a7586eb6caec29f",
+        "totals": {
+          "line": 80.95
+        },
+        "groups": {
+          "Controllers": {
+            "line": 100.0
+          },
+          "Jobs": {
+            "line": 0.0
+          },
+          "Mailers": {
+            "line": 0.0
+          },
+          "Models": {
+            "line": 100.0
+          }
+        },
+        "files": {
+          "app/controllers/application_controller.rb": {
+            "line": 100.0
+          },
+          "app/controllers/items_controller.rb": {
+            "line": 100.0
+          },
+          "app/jobs/application_job.rb": {
+            "line": 0.0
+          },
+          "app/mailers/application_mailer.rb": {
+            "line": 0.0
+          },
+          "app/models/application_record.rb": {
+            "line": 100.0
+          },
+          "app/models/item.rb": {
+            "line": 100.0
+          },
+          "app/models/stock_change.rb": {
+            "line": 100.0
+          }
+        }
       }
     ]
   }
